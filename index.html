@@ -1,0 +1,2268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="تطبيق احترافي لإدارة مباراة كرة اليد مع تصميم عصري وإبداعي">
+    <meta name="keywords" content="كرة اليد, إدارة المباراة, رياضة, إحصائيات">
+    <meta name="author" content="تطبيق إدارة مباراة كرة اليد">
+    
+    <title>إدارة مباراة كرة اليد - تطبيق احترافي</title>
+    
+    <!-- خطوط جوجل المحسنة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&family=Roboto:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- أيقونات جوجل المحسنة -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    
+    
+    <!-- أيقونة الموقع -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>">
+    <style>
+        /* تطبيق إدارة مباراة كرة اليد - تصميم احترافي وإبداعي */
+        
+        /* إعادة تعيين الأساسيات */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        /* متغيرات CSS المحسنة */
+        :root {
+            /* الألوان الأساسية - تدرجات احترافية */
+            --primary-color: #667eea;
+            --primary-dark: #5a67d8;
+            --primary-light: #a3bffa;
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            
+            --secondary-color: #f093fb;
+            --secondary-dark: #f093fb;
+            --secondary-light: #f5f7fa;
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            
+            --success-color: #48bb78;
+            --success-gradient: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            
+            --warning-color: #ed8936;
+            --warning-gradient: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
+            
+            --danger-color: #f56565;
+            --danger-gradient: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+            
+            --info-color: #4299e1;
+            --info-gradient: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+            
+            /* ألوان محايدة محسنة */
+            --background-color: #f7fafc;
+            --background-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --surface-color: #ffffff;
+            --surface-elevated: #ffffff;
+            --text-primary: #2d3748;
+            --text-secondary: #718096;
+            --text-muted: #a0aec0;
+            --border-color: #e2e8f0;
+            --border-light: #f7fafc;
+            
+            /* ظلال متدرجة */
+            --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.05);
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.1), 0 10px 10px rgba(0, 0, 0, 0.04);
+            --shadow-2xl: 0 25px 50px rgba(0, 0, 0, 0.15);
+            --shadow-glow: 0 0 20px rgba(102, 126, 234, 0.4);
+            --shadow-colored: 0 10px 25px rgba(102, 126, 234, 0.2);
+            
+            /* المسافات */
+            --spacing-xs: 0.25rem;
+            --spacing-sm: 0.5rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 1.5rem;
+            --spacing-xl: 2rem;
+            --spacing-2xl: 2.5rem;
+            --spacing-3xl: 3rem;
+            --spacing-4xl: 4rem;
+            
+            /* الزوايا المدورة */
+            --radius-xs: 2px;
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+            --radius-2xl: 20px;
+            --radius-3xl: 24px;
+            --radius-full: 9999px;
+            
+            /* الانتقالات */
+            --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            
+            /* الخطوط */
+            --font-family-primary: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --font-family-secondary: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            --font-family-mono: 'Fira Code', 'Monaco', 'Consolas', monospace;
+            
+            /* أحجام الخطوط */
+            --text-xs: 0.75rem;
+            --text-sm: 0.875rem;
+            --text-base: 1rem;
+            --text-lg: 1.125rem;
+            --text-xl: 1.25rem;
+            --text-2xl: 1.5rem;
+            --text-3xl: 1.875rem;
+            --text-4xl: 2.25rem;
+            --text-5xl: 3rem;
+            --text-6xl: 4rem;
+        }
+        
+        /* تحسين الخطوط */
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&family=Roboto:wght@100;300;400;500;700;900&display=swap');
+        @import url('https://fonts.googleapis.com/icon?family=Material+Icons+Round');
+        
+        /* الأساسيات المحسنة */
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+        
+        body {
+            font-family: var(--font-family-primary);
+            background: var(--background-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            direction: rtl;
+            text-align: right;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* الحاوي الرئيسي */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--spacing-lg);
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        /* الخلفية المتحركة */
+        .container::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #f5576c);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            z-index: -2;
+            opacity: 0.1;
+        }
+        
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            
+            50% {
+                background-position: 100% 50%;
+            }
+            
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        
+        /* العنوان الرئيسي */
+        .header {
+            text-align: center;
+            margin-bottom: var(--spacing-2xl);
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: var(--text-4xl);
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: var(--spacing-sm);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .header h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--primary-gradient);
+            border-radius: var(--radius-full);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            
+            0%,
+            100% {
+                opacity: 1;
+                transform: translateX(-50%) scale(1);
+            }
+            
+            50% {
+                opacity: 0.7;
+                transform: translateX(-50%) scale(1.1);
+            }
+        }
+        
+        /* شريط المؤقت المحسن */
+        .timer-section {
+            background: var(--surface-color);
+            border-radius: var(--radius-2xl);
+            padding: var(--spacing-2xl);
+            margin-bottom: var(--spacing-2xl);
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+        }
+        
+        .timer-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary-gradient);
+            border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+        }
+        
+        .timer-display {
+            font-size: var(--text-6xl);
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: var(--font-family-mono);
+            letter-spacing: 0.1em;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .timer-controls {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-lg);
+            flex-wrap: wrap;
+        }
+        
+        /* الأزرار المحسنة بشكل احترافي */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-md) var(--spacing-xl);
+            border: none;
+            border-radius: var(--radius-xl);
+            font-family: var(--font-family-primary);
+            font-size: var(--text-base);
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+            min-height: 48px;
+            box-shadow: var(--shadow-md);
+            transform: translateY(0);
+            user-select: none;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left var(--transition-slow);
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+            box-shadow: var(--shadow-md);
+        }
+        
+        /* أنواع الأزرار */
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: white;
+            box-shadow: var(--shadow-colored);
+        }
+        
+        .btn-primary:hover {
+            box-shadow: var(--shadow-glow), var(--shadow-xl);
+            transform: translateY(-3px) scale(1.02);
+        }
+        
+        .btn-secondary {
+            background: var(--secondary-gradient);
+            color: white;
+        }
+        
+        .btn-success {
+            background: var(--success-gradient);
+            color: white;
+        }
+        
+        .btn-warning {
+            background: var(--warning-gradient);
+            color: white;
+        }
+        
+        .btn-danger {
+            background: var(--danger-gradient);
+            color: white;
+        }
+        
+        .btn-info {
+            background: var(--info-gradient);
+            color: white;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* أحجام الأزرار */
+        .btn-sm {
+            padding: var(--spacing-sm) var(--spacing-md);
+            font-size: var(--text-sm);
+            min-height: 36px;
+        }
+        
+        .btn-lg {
+            padding: var(--spacing-lg) var(--spacing-2xl);
+            font-size: var(--text-lg);
+            min-height: 56px;
+        }
+        
+        .btn-xl {
+            padding: var(--spacing-xl) var(--spacing-3xl);
+            font-size: var(--text-xl);
+            min-height: 64px;
+        }
+        
+        /* الأزرار الدائرية */
+        .btn-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-full);
+            padding: 0;
+        }
+        
+        .btn-circle.btn-lg {
+            width: 56px;
+            height: 56px;
+        }
+        
+        /* أيقونات الأزرار */
+        .btn .material-icons-round {
+            font-size: 1.2em;
+            transition: transform var(--transition-normal);
+        }
+        
+        .btn:hover .material-icons-round {
+            transform: scale(1.1);
+        }
+        
+        /* قسم الفرق المحسن */
+        .teams-section {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-2xl);
+            align-items: center;
+        }
+        
+        .team-card {
+            background: var(--surface-color);
+            border-radius: var(--radius-2xl);
+            padding: var(--spacing-2xl);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+            transition: all var(--transition-normal);
+        }
+        
+        .team-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-2xl);
+        }
+        
+        .team-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary-gradient);
+            border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+        }
+        
+        .vs-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            background: var(--primary-gradient);
+            border-radius: var(--radius-full);
+            color: white;
+            font-size: var(--text-2xl);
+            font-weight: 800;
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .vs-divider::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            background: var(--primary-gradient);
+            border-radius: var(--radius-full);
+            z-index: -1;
+            animation: rotate 10s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        /* اسم الفريق */
+        .team-name {
+            width: 100%;
+            padding: var(--spacing-md);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            font-size: var(--text-lg);
+            font-weight: 600;
+            text-align: center;
+            background: var(--surface-color);
+            color: var(--text-primary);
+            transition: all var(--transition-normal);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .team-name:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: scale(1.02);
+        }
+        
+        /* النتيجة */
+        .score-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .score-display {
+            font-size: var(--text-5xl);
+            font-weight: 900;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: var(--font-family-mono);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            min-width: 80px;
+            text-align: center;
+        }
+        
+        .score-controls {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+        
+        /* قائمة اللاعبين */
+        .players-section {
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .players-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+            min-height: 60px;
+            padding: var(--spacing-md);
+            background: rgba(102, 126, 234, 0.05);
+            border-radius: var(--radius-lg);
+            border: 2px dashed var(--border-color);
+        }
+        
+        .player-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            background: var(--primary-gradient);
+            color: white;
+            border-radius: var(--radius-full);
+            font-weight: 700;
+            font-size: var(--text-base);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .player-badge::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.3) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform var(--transition-slow);
+        }
+        
+        .player-badge:hover::before {
+            transform: translateX(100%);
+        }
+        
+        .player-badge:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        /* أزرار الإحصائيات */
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-2xl);
+        }
+        
+        .stats-btn {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stats-btn .badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--danger-gradient);
+            color: white;
+            border-radius: var(--radius-full);
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--text-xs);
+            font-weight: 700;
+            box-shadow: var(--shadow-md);
+            animation: bounce 2s ease-in-out infinite;
+        }
+        
+        @keyframes bounce {
+            
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            
+            50% {
+                transform: scale(1.2);
+            }
+        }
+        
+        /* النوافذ المنبثقة (Modals) */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-normal);
+        }
+        
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background: var(--surface-color);
+            border-radius: var(--radius-2xl);
+            padding: var(--spacing-2xl);
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-2xl);
+            transform: scale(0.9) translateY(20px);
+            transition: all var(--transition-bounce);
+            position: relative;
+            border: 1px solid var(--border-light);
+        }
+        
+        .modal.active .modal-content {
+            transform: scale(1) translateY(0);
+        }
+        
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-xl);
+            padding-bottom: var(--spacing-lg);
+            border-bottom: 2px solid var(--border-light);
+        }
+        
+        .modal-title {
+            font-size: var(--text-xl);
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .close-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-full);
+            background: rgba(245, 101, 101, 0.1);
+            color: var(--danger-color);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-normal);
+        }
+        
+        .close-btn:hover {
+            background: var(--danger-color);
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        /* حقول الإدخال */
+        .form-group {
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: var(--spacing-sm);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: var(--spacing-md);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            font-size: var(--text-base);
+            font-family: var(--font-family-primary);
+            background: var(--surface-color);
+            color: var(--text-primary);
+            transition: all var(--transition-normal);
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: scale(1.02);
+        }
+        
+        /* شبكة الأحداث */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        /* شبكة الإحصائيات */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: var(--spacing-lg);
+            background: rgba(102, 126, 234, 0.05);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-light);
+        }
+        
+        .stat-label {
+            font-size: var(--text-sm);
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .stat-value {
+            font-size: var(--text-2xl);
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* شريط التقدم */
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--border-color);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+            margin-top: var(--spacing-sm);
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--success-gradient);
+            border-radius: var(--radius-full);
+            transition: width var(--transition-slow);
+            position: relative;
+        }
+        
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s ease-in-out infinite;
+        }
+        
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%);
+            }
+            
+            100% {
+                transform: translateX(100%);
+            }
+        }
+        
+        /* رسائل Toast */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--surface-color);
+            color: var(--text-primary);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xl);
+            border-left: 4px solid var(--success-color);
+            z-index: 1001;
+            transform: translateX(100%);
+            transition: all var(--transition-bounce);
+            max-width: 300px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .toast.show {
+            transform: translateX(0);
+        }
+        
+        .toast.success {
+            border-left-color: var(--success-color);
+        }
+        
+        .toast.warning {
+            border-left-color: var(--warning-color);
+        }
+        
+        .toast.error {
+            border-left-color: var(--danger-color);
+        }
+        
+        .toast.info {
+            border-left-color: var(--info-color);
+        }
+        
+        /* تخصيص الألوان */
+        .theme-selector {
+            display: flex;
+            gap: var(--spacing-sm);
+            justify-content: center;
+            margin-top: var(--spacing-lg);
+        }
+        
+        .theme-color {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-full);
+            border: 3px solid var(--surface-color);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            box-shadow: var(--shadow-md);
+            position: relative;
+        }
+        
+        .theme-color:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .theme-color.active::after {
+            content: '✓';
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 900;
+            font-size: var(--text-sm);
+        }
+        
+        /* الاستجابة للأجهزة المحمولة */
+        @media (max-width: 768px) {
+            .container {
+                padding: var(--spacing-md);
+            }
+            
+            .header h1 {
+                font-size: var(--text-3xl);
+            }
+            
+            .timer-display {
+                font-size: var(--text-4xl);
+            }
+            
+            .teams-section {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-lg);
+            }
+            
+            .vs-divider {
+                width: 60px;
+                height: 60px;
+                font-size: var(--text-lg);
+                order: -1;
+            }
+            
+            .score-display {
+                font-size: var(--text-3xl);
+            }
+            
+            .stats-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                width: 95%;
+                padding: var(--spacing-lg);
+            }
+            
+            .btn {
+                padding: var(--spacing-sm) var(--spacing-md);
+                font-size: var(--text-sm);
+            }
+        }
+        
+        /* الوضع الأفقي للهواتف */
+        @media (max-width: 768px) and (orientation: landscape) {
+            .container {
+                padding: var(--spacing-sm);
+            }
+            
+            .header {
+                margin-bottom: var(--spacing-lg);
+            }
+            
+            .header h1 {
+                font-size: var(--text-2xl);
+            }
+            
+            .timer-section {
+                padding: var(--spacing-lg);
+                margin-bottom: var(--spacing-lg);
+            }
+            
+            .timer-display {
+                font-size: var(--text-3xl);
+                margin-bottom: var(--spacing-md);
+            }
+            
+            .teams-section {
+                grid-template-columns: 1fr auto 1fr;
+                gap: var(--spacing-md);
+            }
+            
+            .vs-divider {
+                width: 50px;
+                height: 50px;
+                font-size: var(--text-base);
+            }
+            
+            .team-card {
+                padding: var(--spacing-lg);
+            }
+            
+            .score-display {
+                font-size: var(--text-2xl);
+            }
+        }
+        
+        /* تحسينات إضافية للأداء */
+        * {
+            will-change: auto;
+        }
+        
+        .btn,
+        .player-badge,
+        .modal-content {
+            will-change: transform;
+        }
+        
+        /* تأثيرات التحميل */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeIn var(--transition-slow) ease-out;
+        }
+        
+        /* تحسين إمكانية الوصول */
+        .btn:focus,
+        .form-input:focus,
+        .player-badge:focus {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+        
+        /* تحسين الطباعة */
+        @media print {
+            
+            .btn,
+            .modal,
+            .toast {
+                display: none !important;
+            }
+            
+            .container {
+                background: white !important;
+            }
+            
+            * {
+                box-shadow: none !important;
+            }
+        }
+    </style>
+    
+    </style>
+</head>
+
+<body>
+    <div class="container fade-in">
+        <!-- العنوان الرئيسي -->
+        <header class="header">
+            <h1>
+                <span class="material-icons-round" style="font-size: 1.2em; vertical-align: middle; margin-left: 10px;">sports_handball</span>
+                إدارة مباراة كرة اليد
+            </h1>
+        </header>
+        
+        <!-- شريط الأدوات العلوي -->
+        <div class="toolbar" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-xl); flex-wrap: wrap; gap: var(--spacing-md);">
+            <button class="btn btn-ghost btn-circle" id="settingsBtn" title="الإعدادات">
+                <span class="material-icons-round">settings</span>
+            </button>
+            
+            <button class="btn btn-info" id="eventsBtn" title="أحداث المباراة">
+                <span class="material-icons-round">event_note</span>
+                أحداث المباراة
+                <span class="badge" id="eventsBadge">0</span>
+            </button>
+            
+            <button class="btn btn-danger btn-outline" id="resetBtn" title="إعادة تعيين">
+                <span class="material-icons-round">refresh</span>
+                إعادة تعيين
+            </button>
+        </div>
+        
+        <!-- قسم المؤقت -->
+        <section class="timer-section">
+            <div class="timer-display" id="timerDisplay">00:00</div>
+            <div class="timer-controls">
+                <button class="btn btn-outline btn-lg" id="resetTimerBtn">
+                    <span class="material-icons-round">refresh</span>
+                    إعادة تعيين
+                </button>
+                <button class="btn btn-primary btn-xl" id="timerBtn">
+                    <span class="material-icons-round">play_arrow</span>
+                    ابدأ
+                </button>
+            </div>
+        </section>
+        
+        <!-- قسم الفرق -->
+        <section class="teams-section">
+            <!-- الفريق الأول -->
+            <div class="team-card" id="team1Card">
+                <input type="text" class="team-name" id="team1Name" placeholder="الفريق الأول" value="الفريق الأول">
+                
+                <div class="score-section">
+                    <div class="score-controls">
+                        <button class="btn btn-success btn-circle" onclick="changeScore('team1', 1)">
+                            <span class="material-icons-round">add</span>
+                        </button>
+                        <button class="btn btn-danger btn-circle" onclick="changeScore('team1', -1)">
+                            <span class="material-icons-round">remove</span>
+                        </button>
+                    </div>
+                    <div class="score-display" id="team1Score">0</div>
+                </div>
+                
+                <div class="timeout-boxes" id="team1Timeouts">
+                    <div class="timeout-box"></div>
+                    <div class="timeout-box"></div>
+                </div>
+                
+                <div class="players-section">
+                    <div class="players-list" id="team1Players"></div>
+                    <button class="btn btn-primary" onclick="showAddPlayerModal('team1')">
+                        <span class="material-icons-round">person_add</span>
+                        إضافة لاعب
+                    </button>
+                </div>
+            </div>
+            
+            <!-- فاصل VS -->
+            <div class="vs-divider">VS</div>
+            
+            <!-- الفريق الثاني -->
+            <div class="team-card" id="team2Card">
+                <input type="text" class="team-name" id="team2Name" placeholder="الفريق الثاني" value="الفريق الثاني">
+                
+                <div class="score-section">
+                    <div class="score-display" id="team2Score">0</div>
+                    <div class="score-controls">
+                        <button class="btn btn-success btn-circle" onclick="changeScore('team2', 1)">
+                            <span class="material-icons-round">add</span>
+                        </button>
+                        <button class="btn btn-danger btn-circle" onclick="changeScore('team2', -1)">
+                            <span class="material-icons-round">remove</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="timeout-boxes" id="team2Timeouts">
+                    <div class="timeout-box"></div>
+                    <div class="timeout-box"></div>
+                </div>
+                
+                <div class="players-section">
+                    <div class="players-list" id="team2Players"></div>
+                    <button class="btn btn-primary" onclick="showAddPlayerModal('team2')">
+                        <span class="material-icons-round">person_add</span>
+                        إضافة لاعب
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- قسم الإحصائيات -->
+        <section class="stats-section">
+            <button class="btn btn-warning btn-lg stats-btn" onclick="showTopScorers()">
+                <span class="material-icons-round">emoji_events</span>
+                أفضل الهدافين
+            </button>
+            
+            <button class="btn btn-info btn-lg stats-btn" onclick="showTopAssisters()">
+                <span class="material-icons-round">sports_handball</span>
+                أفضل الممررين
+            </button>
+            
+            <button class="btn btn-success btn-lg stats-btn" onclick="showTeamStats()">
+                <span class="material-icons-round">analytics</span>
+                إحصائيات الفريق
+            </button>
+        </section>
+    </div>
+    
+    <!-- نافذة إضافة لاعب -->
+    <div class="modal" id="addPlayerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <span class="material-icons-round">person_add</span>
+                    إضافة لاعب جديد
+                </div>
+                <button class="close-btn" onclick="closeModal('addPlayerModal')">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">رقم اللاعب (1-99)</label>
+                <input type="number" class="form-input" id="playerNumber" placeholder="أدخل رقم اللاعب" min="1" max="99">
+            </div>
+            
+            <div style="display: flex; gap: var(--spacing-md); justify-content: flex-end;">
+                <button class="btn btn-outline" onclick="closeModal('addPlayerModal')">
+                    <span class="material-icons-round">close</span>
+                    إلغاء
+                </button>
+                <button class="btn btn-primary" onclick="addPlayer()">
+                    <span class="material-icons-round">check</span>
+                    تأكيد
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- نافذة اللاعب -->
+    <div class="modal" id="playerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="playerModalTitle">
+                    <span class="material-icons-round">person</span>
+                    اللاعب #
+                </div>
+                <button class="close-btn" onclick="closeModal('playerModal')">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+            
+            <div style="margin-bottom: var(--spacing-xl);">
+                <h3 style="margin-bottom: var(--spacing-md); color: var(--text-secondary);">الأحداث</h3>
+                <div class="events-grid">
+                    <button class="btn btn-success" onclick="addEvent('goal')">
+                        <span class="material-icons-round">sports_soccer</span>
+                        هدف
+                    </button>
+                    <button class="btn btn-info" onclick="addEvent('assist')">
+                        <span class="material-icons-round">sports_handball</span>
+                        أسيست
+                    </button>
+                    <button class="btn btn-warning" onclick="addEvent('shot')">
+                        <span class="material-icons-round">gps_fixed</span>
+                        تسديدة
+                    </button>
+                    <button class="btn btn-danger" onclick="addEvent('timeout')">
+                        <span class="material-icons-round">block</span>
+                        إيقاف 2 دقيقة
+                    </button>
+                </div>
+            </div>
+            
+            <div style="margin-bottom: var(--spacing-xl);">
+                <h3 style="margin-bottom: var(--spacing-md); color: var(--text-secondary);">الإحصائيات</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-label">الأهداف</div>
+                        <div class="stat-value" id="playerGoals">0</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">الأسيست</div>
+                        <div class="stat-value" id="playerAssists">0</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">التسديدات</div>
+                        <div class="stat-value" id="playerShots">0</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">نسبة النجاح</div>
+                        <div class="stat-value" id="playerSuccessRate">0%</div>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="playerProgressBar" style="width: 0%"></div>
+                </div>
+            </div>
+            
+            <button class="btn btn-danger btn-lg" onclick="deletePlayer()" style="width: 100%;">
+                <span class="material-icons-round">delete</span>
+                حذف اللاعب
+            </button>
+        </div>
+    </div>
+    
+    <!-- نافذة الأحداث -->
+    <div class="modal" id="eventsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <span class="material-icons-round">event_note</span>
+                    أحداث المباراة
+                </div>
+                <button class="close-btn" onclick="closeModal('eventsModal')">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+            
+            <div id="eventsList" style="max-height: 400px; overflow-y: auto;"></div>
+            
+            <div style="margin-top: var(--spacing-lg); text-align: center;">
+                <button class="btn btn-danger btn-outline" onclick="clearEvents()">
+                    <span class="material-icons-round">delete_sweep</span>
+                    مسح جميع الأحداث
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- نافذة الإعدادات -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <span class="material-icons-round">settings</span>
+                    الإعدادات
+                </div>
+                <button class="close-btn" onclick="closeModal('settingsModal')">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+            
+            <div style="margin-bottom: var(--spacing-xl);">
+                <h3 style="margin-bottom: var(--spacing-md); color: var(--text-secondary);">إعدادات عامة</h3>
+                <button class="btn btn-danger btn-lg" onclick="resetAll()" style="width: 100%;">
+                    <span class="material-icons-round">refresh</span>
+                    إعادة تعيين كل شيء
+                </button>
+            </div>
+            
+            <div>
+                <h3 style="margin-bottom: var(--spacing-md); color: var(--text-secondary);">تخصيص التصميم</h3>
+                <div class="theme-selector">
+                    <div class="theme-color" data-theme="blue" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);" title="أزرق"></div>
+                    <div class="theme-color" data-theme="purple" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);" title="بنفسجي"></div>
+                    <div class="theme-color" data-theme="green" style="background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);" title="أخضر"></div>
+                    <div class="theme-color" data-theme="red" style="background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);" title="أحمر"></div>
+                    <div class="theme-color" data-theme="orange" style="background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);" title="برتقالي"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- نافذة الإحصائيات -->
+    <div class="modal" id="statsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="statsModalTitle">
+                    <span class="material-icons-round">analytics</span>
+                    الإحصائيات
+                </div>
+                <button class="close-btn" onclick="closeModal('statsModal')">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+            
+            <div id="statsContent"></div>
+        </div>
+    </div>
+    
+    <!-- حاوي رسائل Toast -->
+    <div id="toastContainer"></div>
+    
+    <!-- ملف JavaScript -->
+    <script>
+        // تطبيق إدارة مباراة كرة اليد - JavaScript محسن ومطور
+        
+        class HandballManager {
+            constructor() {
+                this.gameState = {
+                    timer: {
+                        seconds: 0,
+                        isRunning: false,
+                        interval: null
+                    },
+                    teams: {
+                        team1: {
+                            name: 'الفريق الأول',
+                            score: 0,
+                            timeouts: 0,
+                            players: new Map()
+                        },
+                        team2: {
+                            name: 'الفريق الثاني',
+                            score: 0,
+                            timeouts: 0,
+                            players: new Map()
+                        }
+                    },
+                    events: [],
+                    currentPlayer: null,
+                    currentTeam: null,
+                    theme: 'blue'
+                };
+                
+                this.themes = {
+                    blue: {
+                        primary: '#667eea',
+                        primaryDark: '#5a67d8',
+                        primaryLight: '#a3bffa',
+                        gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'
+                    },
+                    purple: {
+                        primary: '#f093fb',
+                        primaryDark: '#f093fb',
+                        primaryLight: '#f5f7fa',
+                        gradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)'
+                    },
+                    green: {
+                        primary: '#48bb78',
+                        primaryDark: '#38a169',
+                        primaryLight: '#c6f6d5',
+                        gradient: 'linear-gradient(135deg, #48bb78 0%, #38a169 100%)'
+                    },
+                    red: {
+                        primary: '#f56565',
+                        primaryDark: '#e53e3e',
+                        primaryLight: '#fed7d7',
+                        gradient: 'linear-gradient(135deg, #f56565 0%, #e53e3e 100%)'
+                    },
+                    orange: {
+                        primary: '#ed8936',
+                        primaryDark: '#dd6b20',
+                        primaryLight: '#fbd38d',
+                        gradient: 'linear-gradient(135deg, #ed8936 0%, #dd6b20 100%)'
+                    }
+                };
+                
+                this.init();
+            }
+            
+            init() {
+                this.loadGameState();
+                this.setupEventListeners();
+                this.updateDisplay();
+                this.applyTheme(this.gameState.theme);
+                this.showToast('تم تحميل التطبيق بنجاح!', 'success');
+            }
+            
+            // إعداد مستمعي الأحداث
+            setupEventListeners() {
+                // أزرار المؤقت
+                document.getElementById('timerBtn').addEventListener('click', () => this.toggleTimer());
+                document.getElementById('resetTimerBtn').addEventListener('click', () => this.resetTimer());
+                
+                // أزرار الإعدادات والأحداث
+                document.getElementById('settingsBtn').addEventListener('click', () => this.showModal('settingsModal'));
+                document.getElementById('eventsBtn').addEventListener('click', () => this.showEventsModal());
+                document.getElementById('resetBtn').addEventListener('click', () => this.resetAll());
+                
+                // أسماء الفرق
+                document.getElementById('team1Name').addEventListener('input', (e) => {
+                    this.gameState.teams.team1.name = e.target.value;
+                    this.saveGameState();
+                });
+                document.getElementById('team2Name').addEventListener('input', (e) => {
+                    this.gameState.teams.team2.name = e.target.value;
+                    this.saveGameState();
+                });
+                
+                // تخصيص الألوان
+                document.querySelectorAll('.theme-color').forEach(color => {
+                    color.addEventListener('click', (e) => {
+                        const theme = e.target.dataset.theme;
+                        this.applyTheme(theme);
+                    });
+                });
+                
+                // إغلاق النوافذ عند النقر خارجها
+                document.querySelectorAll('.modal').forEach(modal => {
+                    modal.addEventListener('click', (e) => {
+                        if (e.target === modal) {
+                            this.closeModal(modal.id);
+                        }
+                    });
+                });
+                
+                // مفاتيح الاختصار
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        this.closeAllModals();
+                    }
+                    if (e.key === ' ' && !e.target.matches('input, textarea')) {
+                        e.preventDefault();
+                        this.toggleTimer();
+                    }
+                });
+            }
+            
+            // إدارة المؤقت
+            toggleTimer() {
+                if (this.gameState.timer.isRunning) {
+                    this.pauseTimer();
+                } else {
+                    this.startTimer();
+                }
+            }
+            
+            startTimer() {
+                this.gameState.timer.isRunning = true;
+                this.gameState.timer.interval = setInterval(() => {
+                    this.gameState.timer.seconds++;
+                    this.updateTimerDisplay();
+                    this.saveGameState();
+                }, 1000);
+                
+                const timerBtn = document.getElementById('timerBtn');
+                timerBtn.innerHTML = '<span class="material-icons-round">pause</span>إيقاف';
+                timerBtn.classList.remove('btn-primary');
+                timerBtn.classList.add('btn-warning');
+                
+                this.showToast('تم بدء المؤقت', 'success');
+            }
+            
+            pauseTimer() {
+                this.gameState.timer.isRunning = false;
+                clearInterval(this.gameState.timer.interval);
+                
+                const timerBtn = document.getElementById('timerBtn');
+                timerBtn.innerHTML = '<span class="material-icons-round">play_arrow</span>ابدأ';
+                timerBtn.classList.remove('btn-warning');
+                timerBtn.classList.add('btn-primary');
+                
+                this.showToast('تم إيقاف المؤقت', 'info');
+            }
+            
+            resetTimer() {
+                this.pauseTimer();
+                this.gameState.timer.seconds = 0;
+                this.updateTimerDisplay();
+                this.saveGameState();
+                this.showToast('تم إعادة تعيين المؤقت', 'info');
+            }
+            
+            updateTimerDisplay() {
+                const minutes = Math.floor(this.gameState.timer.seconds / 60);
+                const seconds = this.gameState.timer.seconds % 60;
+                const display = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                document.getElementById('timerDisplay').textContent = display;
+            }
+            
+            // إدارة النتيجة
+            changeScore(team, change) {
+                const currentScore = this.gameState.teams[team].score;
+                const newScore = Math.max(0, currentScore + change);
+                
+                this.gameState.teams[team].score = newScore;
+                document.getElementById(`${team}Score`).textContent = newScore;
+                
+                // إضافة تأثير بصري
+                const scoreElement = document.getElementById(`${team}Score`);
+                scoreElement.style.transform = 'scale(1.2)';
+                setTimeout(() => {
+                    scoreElement.style.transform = 'scale(1)';
+                }, 200);
+                
+                // تسجيل الحدث
+                if (change > 0) {
+                    this.addGameEvent(`تم تسجيل هدف للفريق ${this.gameState.teams[team].name}`, 'goal');
+                }
+                
+                this.saveGameState();
+                this.showToast(`النتيجة: ${newScore}`, change > 0 ? 'success' : 'warning');
+            }
+            
+            // إدارة اللاعبين
+            showAddPlayerModal(team) {
+                this.gameState.currentTeam = team;
+                document.getElementById('playerNumber').value = '';
+                this.showModal('addPlayerModal');
+                
+                // التركيز على حقل الإدخال
+                setTimeout(() => {
+                    document.getElementById('playerNumber').focus();
+                }, 300);
+            }
+            
+            addPlayer() {
+                const playerNumber = parseInt(document.getElementById('playerNumber').value);
+                const team = this.gameState.currentTeam;
+                
+                // التحقق من صحة الرقم
+                if (!playerNumber || playerNumber < 1 || playerNumber > 99) {
+                    this.showToast('يرجى إدخال رقم صحيح بين 1 و 99', 'error');
+                    return;
+                }
+                
+                // التحقق من عدم تكرار الرقم
+                if (this.gameState.teams[team].players.has(playerNumber)) {
+                    this.showToast('هذا الرقم موجود بالفعل!', 'error');
+                    return;
+                }
+                
+                // إضافة اللاعب
+                this.gameState.teams[team].players.set(playerNumber, {
+                    number: playerNumber,
+                    goals: 0,
+                    assists: 0,
+                    shots: 0,
+                    timeouts: 0
+                });
+                
+                this.updatePlayersDisplay(team);
+                this.closeModal('addPlayerModal');
+                this.saveGameState();
+                
+                this.addGameEvent(`تم إضافة اللاعب رقم ${playerNumber} للفريق ${this.gameState.teams[team].name}`, 'player');
+                this.showToast(`تم إضافة اللاعب رقم ${playerNumber}`, 'success');
+            }
+            
+            updatePlayersDisplay(team) {
+                const container = document.getElementById(`${team}Players`);
+                container.innerHTML = '';
+                
+                this.gameState.teams[team].players.forEach((player, number) => {
+                    const playerBadge = document.createElement('div');
+                    playerBadge.className = 'player-badge';
+                    playerBadge.textContent = number;
+                    playerBadge.onclick = () => this.showPlayerModal(team, number);
+                    container.appendChild(playerBadge);
+                });
+            }
+            
+            showPlayerModal(team, playerNumber) {
+                this.gameState.currentTeam = team;
+                this.gameState.currentPlayer = playerNumber;
+                
+                const player = this.gameState.teams[team].players.get(playerNumber);
+                const teamName = this.gameState.teams[team].name;
+                
+                // تحديث عنوان النافذة
+                document.getElementById('playerModalTitle').innerHTML = `
+            <span class="material-icons-round">person</span>
+            اللاعب #${playerNumber} - ${teamName}
+        `;
+                
+                // تحديث الإحصائيات
+                document.getElementById('playerGoals').textContent = player.goals;
+                document.getElementById('playerAssists').textContent = player.assists;
+                document.getElementById('playerShots').textContent = player.shots;
+                
+                const successRate = player.shots > 0 ? Math.round((player.goals / player.shots) * 100) : 0;
+                document.getElementById('playerSuccessRate').textContent = `${successRate}%`;
+                document.getElementById('playerProgressBar').style.width = `${successRate}%`;
+                
+                this.showModal('playerModal');
+            }
+            
+            addEvent(eventType) {
+                const team = this.gameState.currentTeam;
+                const playerNumber = this.gameState.currentPlayer;
+                const player = this.gameState.teams[team].players.get(playerNumber);
+                const teamName = this.gameState.teams[team].name;
+                
+                let eventText = '';
+                let toastMessage = '';
+                
+                switch (eventType) {
+                    case 'goal':
+                        player.goals++;
+                        this.gameState.teams[team].score++;
+                        document.getElementById(`${team}Score`).textContent = this.gameState.teams[team].score;
+                        eventText = `هدف للاعب #${playerNumber} من ${teamName}`;
+                        toastMessage = `هدف للاعب #${playerNumber}!`;
+                        break;
+                        
+                    case 'assist':
+                        player.assists++;
+                        eventText = `أسيست للاعب #${playerNumber} من ${teamName}`;
+                        toastMessage = `أسيست للاعب #${playerNumber}!`;
+                        break;
+                        
+                    case 'shot':
+                        player.shots++;
+                        eventText = `تسديدة للاعب #${playerNumber} من ${teamName}`;
+                        toastMessage = `تسديدة للاعب #${playerNumber}!`;
+                        break;
+                        
+                    case 'timeout':
+                        player.timeouts++;
+                        this.gameState.teams[team].timeouts++;
+                        this.updateTimeoutDisplay(team);
+                        eventText = `إيقاف 2 دقيقة للاعب #${playerNumber} من ${teamName}`;
+                        toastMessage = `إيقاف 2 دقيقة للاعب #${playerNumber}!`;
+                        break;
+                }
+                
+                // تحديث عرض الإحصائيات في النافذة
+                document.getElementById('playerGoals').textContent = player.goals;
+                document.getElementById('playerAssists').textContent = player.assists;
+                document.getElementById('playerShots').textContent = player.shots;
+                
+                const successRate = player.shots > 0 ? Math.round((player.goals / player.shots) * 100) : 0;
+                document.getElementById('playerSuccessRate').textContent = `${successRate}%`;
+                document.getElementById('playerProgressBar').style.width = `${successRate}%`;
+                
+                // إضافة الحدث للسجل
+                this.addGameEvent(eventText, eventType);
+                this.saveGameState();
+                this.showToast(toastMessage, 'success');
+                
+                // تأثير بصري
+                const progressBar = document.getElementById('playerProgressBar');
+                progressBar.style.animation = 'none';
+                setTimeout(() => {
+                    progressBar.style.animation = 'shimmer 2s ease-in-out infinite';
+                }, 100);
+            }
+            
+            updateTimeoutDisplay(team) {
+                const timeoutBoxes = document.querySelectorAll(`#${team}Timeouts .timeout-box`);
+                const timeouts = this.gameState.teams[team].timeouts;
+                
+                timeoutBoxes.forEach((box, index) => {
+                    if (index < timeouts) {
+                        box.classList.add('active');
+                        box.textContent = '2';
+                        // بدء العد التنازلي
+                        this.startTimeoutCountdown(box);
+                    }
+                });
+            }
+            
+            startTimeoutCountdown(box) {
+                let seconds = 120; // 2 دقيقة
+                const interval = setInterval(() => {
+                    const minutes = Math.floor(seconds / 60);
+                    const secs = seconds % 60;
+                    box.textContent = `${minutes}:${secs.toString().padStart(2, '0')}`;
+                    
+                    if (seconds <= 0) {
+                        clearInterval(interval);
+                        box.classList.remove('active');
+                        box.textContent = '';
+                    }
+                    seconds--;
+                }, 1000);
+            }
+            
+            deletePlayer() {
+                const team = this.gameState.currentTeam;
+                const playerNumber = this.gameState.currentPlayer;
+                const teamName = this.gameState.teams[team].name;
+                
+                if (confirm(`هل أنت متأكد من حذف اللاعب رقم ${playerNumber}؟`)) {
+                    this.gameState.teams[team].players.delete(playerNumber);
+                    this.updatePlayersDisplay(team);
+                    this.closeModal('playerModal');
+                    this.saveGameState();
+                    
+                    this.addGameEvent(`تم حذف اللاعب رقم ${playerNumber} من ${teamName}`, 'player');
+                    this.showToast(`تم حذف اللاعب رقم ${playerNumber}`, 'warning');
+                }
+            }
+            
+            // إدارة الأحداث
+            addGameEvent(description, type) {
+                const event = {
+                    id: Date.now(),
+                    time: this.formatTime(this.gameState.timer.seconds),
+                    description: description,
+                    type: type,
+                    timestamp: new Date().toLocaleString('ar-SA')
+                };
+                
+                this.gameState.events.unshift(event);
+                this.updateEventsBadge();
+            }
+            
+            updateEventsBadge() {
+                document.getElementById('eventsBadge').textContent = this.gameState.events.length;
+            }
+            
+            showEventsModal() {
+                const eventsList = document.getElementById('eventsList');
+                eventsList.innerHTML = '';
+                
+                if (this.gameState.events.length === 0) {
+                    eventsList.innerHTML = '<p style="text-align: center; color: var(--text-secondary); padding: var(--spacing-xl);">لا توجد أحداث بعد</p>';
+                } else {
+                    this.gameState.events.forEach(event => {
+                        const eventItem = document.createElement('div');
+                        eventItem.className = 'event-item';
+                        eventItem.style.cssText = `
+                    padding: var(--spacing-md);
+                    margin-bottom: var(--spacing-sm);
+                    background: rgba(102, 126, 234, 0.05);
+                    border-radius: var(--radius-lg);
+                    border-right: 4px solid var(--primary-color);
+                `;
+                        
+                        eventItem.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-weight: 600;">${event.description}</span>
+                        <span style="color: var(--text-secondary); font-size: var(--text-sm);">${event.time}</span>
+                    </div>
+                `;
+                        
+                        eventsList.appendChild(eventItem);
+                    });
+                }
+                
+                this.showModal('eventsModal');
+            }
+            
+            clearEvents() {
+                if (confirm('هل أنت متأكد من مسح جميع الأحداث؟')) {
+                    this.gameState.events = [];
+                    this.updateEventsBadge();
+                    this.saveGameState();
+                    this.showEventsModal(); // تحديث العرض
+                    this.showToast('تم مسح جميع الأحداث', 'info');
+                }
+            }
+            
+            // الإحصائيات
+            showTopScorers() {
+                const allPlayers = [];
+                
+                ['team1', 'team2'].forEach(teamKey => {
+                    const team = this.gameState.teams[teamKey];
+                    team.players.forEach((player, number) => {
+                        if (player.goals > 0) {
+                            allPlayers.push({
+                                number: number,
+                                team: team.name,
+                                goals: player.goals,
+                                shots: player.shots,
+                                successRate: player.shots > 0 ? Math.round((player.goals / player.shots) * 100) : 0
+                            });
+                        }
+                    });
+                });
+                
+                allPlayers.sort((a, b) => b.goals - a.goals);
+                
+                let content = '<h3 style="margin-bottom: var(--spacing-lg);">🏆 أفضل الهدافين</h3>';
+                
+                if (allPlayers.length === 0) {
+                    content += '<p style="text-align: center; color: var(--text-secondary);">لا توجد أهداف بعد</p>';
+                } else {
+                    allPlayers.forEach((player, index) => {
+                        const medal = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `${index + 1}.`;
+                        content += `
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--spacing-md); margin-bottom: var(--spacing-sm); background: rgba(102, 126, 234, 0.05); border-radius: var(--radius-lg);">
+                        <div>
+                            <span style="font-size: var(--text-lg);">${medal}</span>
+                            <strong>اللاعب #${player.number}</strong> - ${player.team}
+                        </div>
+                        <div style="text-align: left;">
+                            <div style="font-size: var(--text-xl); font-weight: 700; color: var(--primary-color);">${player.goals} هدف</div>
+                            <div style="font-size: var(--text-sm); color: var(--text-secondary);">نسبة النجاح: ${player.successRate}%</div>
+                        </div>
+                    </div>
+                `;
+                    });
+                }
+                
+                document.getElementById('statsModalTitle').innerHTML = '<span class="material-icons-round">emoji_events</span>أفضل الهدافين';
+                document.getElementById('statsContent').innerHTML = content;
+                this.showModal('statsModal');
+            }
+            
+            showTopAssisters() {
+                const allPlayers = [];
+                
+                ['team1', 'team2'].forEach(teamKey => {
+                    const team = this.gameState.teams[teamKey];
+                    team.players.forEach((player, number) => {
+                        if (player.assists > 0) {
+                            allPlayers.push({
+                                number: number,
+                                team: team.name,
+                                assists: player.assists
+                            });
+                        }
+                    });
+                });
+                
+                allPlayers.sort((a, b) => b.assists - a.assists);
+                
+                let content = '<h3 style="margin-bottom: var(--spacing-lg);">🎯 أفضل الممررين</h3>';
+                
+                if (allPlayers.length === 0) {
+                    content += '<p style="text-align: center; color: var(--text-secondary);">لا توجد تمريرات حاسمة بعد</p>';
+                } else {
+                    allPlayers.forEach((player, index) => {
+                        const medal = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `${index + 1}.`;
+                        content += `
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--spacing-md); margin-bottom: var(--spacing-sm); background: rgba(102, 126, 234, 0.05); border-radius: var(--radius-lg);">
+                        <div>
+                            <span style="font-size: var(--text-lg);">${medal}</span>
+                            <strong>اللاعب #${player.number}</strong> - ${player.team}
+                        </div>
+                        <div style="font-size: var(--text-xl); font-weight: 700; color: var(--info-color);">${player.assists} أسيست</div>
+                    </div>
+                `;
+                    });
+                }
+                
+                document.getElementById('statsModalTitle').innerHTML = '<span class="material-icons-round">sports_handball</span>أفضل الممررين';
+                document.getElementById('statsContent').innerHTML = content;
+                this.showModal('statsModal');
+            }
+            
+            showTeamStats() {
+                const team1 = this.gameState.teams.team1;
+                const team2 = this.gameState.teams.team2;
+                
+                const team1Goals = team1.score;
+                const team2Goals = team2.score;
+                const totalGoals = team1Goals + team2Goals;
+                
+                const team1Percentage = totalGoals > 0 ? Math.round((team1Goals / totalGoals) * 100) : 50;
+                const team2Percentage = 100 - team1Percentage;
+                
+                let content = `
+            <h3 style="margin-bottom: var(--spacing-lg);">📊 إحصائيات الفريق</h3>
+            
+            <div style="margin-bottom: var(--spacing-xl);">
+                <h4 style="margin-bottom: var(--spacing-md);">النتيجة النهائية</h4>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--spacing-lg); background: rgba(102, 126, 234, 0.05); border-radius: var(--radius-lg);">
+                    <div style="text-align: center;">
+                        <div style="font-size: var(--text-3xl); font-weight: 900; color: var(--primary-color);">${team1Goals}</div>
+                        <div style="font-weight: 600;">${team1.name}</div>
+                    </div>
+                    <div style="font-size: var(--text-2xl); font-weight: 700;">VS</div>
+                    <div style="text-align: center;">
+                        <div style="font-size: var(--text-3xl); font-weight: 900; color: var(--primary-color);">${team2Goals}</div>
+                        <div style="font-weight: 600;">${team2.name}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-bottom: var(--spacing-xl);">
+                <h4 style="margin-bottom: var(--spacing-md);">نسبة الأهداف</h4>
+                <div style="margin-bottom: var(--spacing-md);">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: var(--spacing-sm);">
+                        <span>${team1.name}</span>
+                        <span>${team1Percentage}%</span>
+                    </div>
+                    <div style="width: 100%; height: 8px; background: var(--border-color); border-radius: var(--radius-full); overflow: hidden;">
+                        <div style="width: ${team1Percentage}%; height: 100%; background: var(--primary-gradient);"></div>
+                    </div>
+                </div>
+                <div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: var(--spacing-sm);">
+                        <span>${team2.name}</span>
+                        <span>${team2Percentage}%</span>
+                    </div>
+                    <div style="width: 100%; height: 8px; background: var(--border-color); border-radius: var(--radius-full); overflow: hidden;">
+                        <div style="width: ${team2Percentage}%; height: 100%; background: var(--secondary-gradient);"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h4 style="margin-bottom: var(--spacing-md);">إحصائيات عامة</h4>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--spacing-md);">
+                    <div style="text-align: center; padding: var(--spacing-md); background: rgba(102, 126, 234, 0.05); border-radius: var(--radius-lg);">
+                        <div style="font-size: var(--text-2xl); font-weight: 700; color: var(--primary-color);">${totalGoals}</div>
+                        <div style="font-size: var(--text-sm); color: var(--text-secondary);">إجمالي الأهداف</div>
+                    </div>
+                    <div style="text-align: center; padding: var(--spacing-md); background: rgba(102, 126, 234, 0.05); border-radius: var(--radius-lg);">
+                        <div style="font-size: var(--text-2xl); font-weight: 700; color: var(--primary-color);">${this.formatTime(this.gameState.timer.seconds)}</div>
+                        <div style="font-size: var(--text-sm); color: var(--text-secondary);">وقت المباراة</div>
+                    </div>
+                    <div style="text-align: center; padding: var(--spacing-md); background: rgba(102, 126, 234, 0.05); border-radius: var(--radius-lg);">
+                        <div style="font-size: var(--text-2xl); font-weight: 700; color: var(--primary-color);">${team1.players.size + team2.players.size}</div>
+                        <div style="font-size: var(--text-sm); color: var(--text-secondary);">إجمالي اللاعبين</div>
+                    </div>
+                    <div style="text-align: center; padding: var(--spacing-md); background: rgba(102, 126, 234, 0.05); border-radius: var(--radius-lg);">
+                        <div style="font-size: var(--text-2xl); font-weight: 700; color: var(--primary-color);">${this.gameState.events.length}</div>
+                        <div style="font-size: var(--text-sm); color: var(--text-secondary);">إجمالي الأحداث</div>
+                    </div>
+                </div>
+            </div>
+        `;
+                
+                document.getElementById('statsModalTitle').innerHTML = '<span class="material-icons-round">analytics</span>إحصائيات الفريق';
+                document.getElementById('statsContent').innerHTML = content;
+                this.showModal('statsModal');
+            }
+            
+            // إدارة النوافذ المنبثقة
+            showModal(modalId) {
+                const modal = document.getElementById(modalId);
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                
+                // تأثير صوتي (اختياري)
+                this.playSound('modal');
+            }
+            
+            closeModal(modalId) {
+                const modal = document.getElementById(modalId);
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+            
+            closeAllModals() {
+                document.querySelectorAll('.modal.active').forEach(modal => {
+                    modal.classList.remove('active');
+                });
+                document.body.style.overflow = 'auto';
+            }
+            
+            // تخصيص الألوان
+            applyTheme(themeName) {
+                this.gameState.theme = themeName;
+                const theme = this.themes[themeName];
+                
+                const root = document.documentElement;
+                root.style.setProperty('--primary-color', theme.primary);
+                root.style.setProperty('--primary-dark', theme.primaryDark);
+                root.style.setProperty('--primary-light', theme.primaryLight);
+                root.style.setProperty('--primary-gradient', theme.gradient);
+                
+                // تحديث الألوان النشطة
+                document.querySelectorAll('.theme-color').forEach(color => {
+                    color.classList.remove('active');
+                });
+                document.querySelector(`[data-theme="${themeName}"]`).classList.add('active');
+                
+                this.saveGameState();
+                this.showToast(`تم تغيير التصميم إلى ${this.getThemeNameInArabic(themeName)}`, 'success');
+            }
+            
+            getThemeNameInArabic(themeName) {
+                const names = {
+                    blue: 'أزرق',
+                    purple: 'بنفسجي',
+                    green: 'أخضر',
+                    red: 'أحمر',
+                    orange: 'برتقالي'
+                };
+                return names[themeName] || themeName;
+            }
+            
+            // رسائل Toast
+            showToast(message, type = 'info') {
+                const toast = document.createElement('div');
+                toast.className = `toast ${type}`;
+                toast.textContent = message;
+                
+                const container = document.getElementById('toastContainer') || document.body;
+                container.appendChild(toast);
+                
+                // إظهار Toast
+                setTimeout(() => toast.classList.add('show'), 100);
+                
+                // إخفاء Toast
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                    setTimeout(() => {
+                        if (toast.parentNode) {
+                            toast.parentNode.removeChild(toast);
+                        }
+                    }, 300);
+                }, 3000);
+            }
+            
+            // تأثيرات صوتية (اختيارية)
+            playSound(type) {
+                // يمكن إضافة أصوات هنا إذا رغبت
+                // const audio = new Audio(`sounds/${type}.mp3`);
+                // audio.play().catch(() => {}); // تجاهل الأخطاء
+            }
+            
+            // إعادة تعيين شاملة
+            resetAll() {
+                if (confirm('هل أنت متأكد من إعادة تعيين كل شيء؟ سيتم فقدان جميع البيانات!')) {
+                    // إيقاف المؤقت
+                    this.pauseTimer();
+                    
+                    // إعادة تعيين البيانات
+                    this.gameState = {
+                        timer: {
+                            seconds: 0,
+                            isRunning: false,
+                            interval: null
+                        },
+                        teams: {
+                            team1: {
+                                name: 'الفريق الأول',
+                                score: 0,
+                                timeouts: 0,
+                                players: new Map()
+                            },
+                            team2: {
+                                name: 'الفريق الثاني',
+                                score: 0,
+                                timeouts: 0,
+                                players: new Map()
+                            }
+                        },
+                        events: [],
+                        currentPlayer: null,
+                        currentTeam: null,
+                        theme: this.gameState.theme // الحفاظ على اللون المختار
+                    };
+                    
+                    this.updateDisplay();
+                    this.saveGameState();
+                    this.closeAllModals();
+                    this.showToast('تم إعادة تعيين كل شيء بنجاح!', 'success');
+                }
+            }
+            
+            // تحديث العرض
+            updateDisplay() {
+                // تحديث المؤقت
+                this.updateTimerDisplay();
+                
+                // تحديث أسماء الفرق
+                document.getElementById('team1Name').value = this.gameState.teams.team1.name;
+                document.getElementById('team2Name').value = this.gameState.teams.team2.name;
+                
+                // تحديث النتائج
+                document.getElementById('team1Score').textContent = this.gameState.teams.team1.score;
+                document.getElementById('team2Score').textContent = this.gameState.teams.team2.score;
+                
+                // تحديث اللاعبين
+                this.updatePlayersDisplay('team1');
+                this.updatePlayersDisplay('team2');
+                
+                // تحديث عداد الأحداث
+                this.updateEventsBadge();
+                
+                // تحديث مربعات الإيقاف
+                this.updateTimeoutDisplay('team1');
+                this.updateTimeoutDisplay('team2');
+            }
+            
+            // حفظ واسترجاع البيانات
+            saveGameState() {
+                const stateToSave = {
+                    timer: {
+                        seconds: this.gameState.timer.seconds,
+                        isRunning: this.gameState.timer.isRunning
+                    },
+                    teams: {
+                        team1: {
+                            name: this.gameState.teams.team1.name,
+                            score: this.gameState.teams.team1.score,
+                            timeouts: this.gameState.teams.team1.timeouts,
+                            players: Array.from(this.gameState.teams.team1.players.entries())
+                        },
+                        team2: {
+                            name: this.gameState.teams.team2.name,
+                            score: this.gameState.teams.team2.score,
+                            timeouts: this.gameState.teams.team2.timeouts,
+                            players: Array.from(this.gameState.teams.team2.players.entries())
+                        }
+                    },
+                    events: this.gameState.events,
+                    theme: this.gameState.theme
+                };
+                
+                localStorage.setItem('handballGameState', JSON.stringify(stateToSave));
+            }
+            
+            loadGameState() {
+                const saved = localStorage.getItem('handballGameState');
+                if (saved) {
+                    try {
+                        const state = JSON.parse(saved);
+                        
+                        // استرجاع المؤقت
+                        this.gameState.timer.seconds = state.timer.seconds || 0;
+                        
+                        // استرجاع الفرق
+                        if (state.teams) {
+                            this.gameState.teams.team1.name = state.teams.team1.name || 'الفريق الأول';
+                            this.gameState.teams.team1.score = state.teams.team1.score || 0;
+                            this.gameState.teams.team1.timeouts = state.teams.team1.timeouts || 0;
+                            
+                            this.gameState.teams.team2.name = state.teams.team2.name || 'الفريق الثاني';
+                            this.gameState.teams.team2.score = state.teams.team2.score || 0;
+                            this.gameState.teams.team2.timeouts = state.teams.team2.timeouts || 0;
+                            
+                            // استرجاع اللاعبين
+                            if (state.teams.team1.players) {
+                                this.gameState.teams.team1.players = new Map(state.teams.team1.players);
+                            }
+                            if (state.teams.team2.players) {
+                                this.gameState.teams.team2.players = new Map(state.teams.team2.players);
+                            }
+                        }
+                        
+                        // استرجاع الأحداث
+                        this.gameState.events = state.events || [];
+                        
+                        // استرجاع اللون
+                        this.gameState.theme = state.theme || 'blue';
+                        
+                        // إعادة تشغيل المؤقت إذا كان يعمل
+                        if (state.timer.isRunning) {
+                            this.startTimer();
+                        }
+                    } catch (error) {
+                        console.error('خطأ في تحميل البيانات المحفوظة:', error);
+                        this.showToast('خطأ في تحميل البيانات المحفوظة', 'error');
+                    }
+                }
+            }
+            
+            // دوال مساعدة
+            formatTime(seconds) {
+                const minutes = Math.floor(seconds / 60);
+                const secs = seconds % 60;
+                return `${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            }
+        }
+        
+        // الدوال العامة للاستخدام في HTML
+        let gameManager;
+        
+        // تهيئة التطبيق عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', () => {
+            gameManager = new HandballManager();
+        });
+        
+        // الدوال المطلوبة في HTML
+        function changeScore(team, change) {
+            gameManager.changeScore(team, change);
+        }
+        
+        function showAddPlayerModal(team) {
+            gameManager.showAddPlayerModal(team);
+        }
+        
+        function addPlayer() {
+            gameManager.addPlayer();
+        }
+        
+        function addEvent(eventType) {
+            gameManager.addEvent(eventType);
+        }
+        
+        function deletePlayer() {
+            gameManager.deletePlayer();
+        }
+        
+        function showTopScorers() {
+            gameManager.showTopScorers();
+        }
+        
+        function showTopAssisters() {
+            gameManager.showTopAssisters();
+        }
+        
+        function showTeamStats() {
+            gameManager.showTeamStats();
+        }
+        
+        function closeModal(modalId) {
+            gameManager.closeModal(modalId);
+        }
+        
+        function clearEvents() {
+            gameManager.clearEvents();
+        }
+        
+        function resetAll() {
+            gameManager.resetAll();
+        }
+    </script>
+</body>
+
+</html>
